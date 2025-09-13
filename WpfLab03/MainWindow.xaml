@@ -5,22 +5,64 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfLab03"
         mc:Ignorable="d"
-        Title="Estudiantes - Tecsup2023DB" Height="450" Width="700">
+        Title="Neptuno - Listados" Height="600" Width="900" Background="#f4f8fb">
 
     <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Barra de búsqueda -->
-        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-            <TextBox x:Name="txtBuscar" Width="200" Margin="0,0,10,0" />
-            <Button Content="Buscar" Width="100" Click="BtnBuscar_Click"/>
-        </StackPanel>
+        <!-- DataGrid Productos -->
+        <GroupBox Header="Listado de Productos" Grid.Row="0" Margin="5" 
+                  FontSize="16" FontWeight="Bold" Foreground="#0A4D8C">
+            <DataGrid x:Name="dgProductos" AutoGenerateColumns="True" 
+                      AlternatingRowBackground="#E3F2FD"
+                      RowBackground="White"
+                      GridLinesVisibility="Horizontal"
+                      BorderBrush="#0A4D8C"
+                      BorderThickness="1"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      CanUserResizeRows="False"
+                      IsReadOnly="True"
+                      RowHeaderWidth="0">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#1565C0"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+            </DataGrid>
+        </GroupBox>
 
-        <!-- DataGrid para mostrar estudiantes -->
-        <DataGrid x:Name="dgStudents" Grid.Row="1" AutoGenerateColumns="True" 
-                  IsReadOnly="True" />
+        <!-- DataGrid Categorías -->
+        <GroupBox Header="Listado de Categorías" Grid.Row="1" Margin="5"
+                  FontSize="16" FontWeight="Bold" Foreground="#0A4D8C">
+            <DataGrid x:Name="dgCategorias" AutoGenerateColumns="True"
+                      AlternatingRowBackground="#E3F2FD"
+                      RowBackground="White"
+                      GridLinesVisibility="Horizontal"
+                      BorderBrush="#0A4D8C"
+                      BorderThickness="1"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      CanUserResizeRows="False"
+                      IsReadOnly="True"
+                      RowHeaderWidth="0">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#1565C0"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+            </DataGrid>
+        </GroupBox>
     </Grid>
 </Window>

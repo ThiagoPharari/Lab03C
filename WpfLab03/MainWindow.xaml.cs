@@ -11,73 +11,119 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Data;
 
 
 namespace WpfLab03
 {
     public partial class MainWindow : Window
     {
-        static string connectionString = @"Server=LAB411-024\SQLEXPRESS;Database=Tecsup2023DB;Trusted_Connection=True;";
+        string connectionString = @"Server=LAB411-024\SQLEXPRESS;Database=Neptuno;Trusted_Connection=True;";
 
         public MainWindow()
         {
             InitializeComponent();
-            CargarEstudiantes(); // Mostrar todos al inicio
+            CargarProductos();
+            CargarCategorias();
         }
 
-        // Clase modelo
-        public class Student
+        private async void CargarProductos()
         {
-            public int StudentId { get; set; }
-            public string Name { get; set; }
-            public decimal Grade { get; set; }
-        }
-
-        // Cargar todos los estudiantes o según un filtro de nombre
-        private void CargarEstudiantes(string filtro = "")
-        {
-            List<Student> students = new List<Student>();
-
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            try
             {
-                conn.Open();
+                List<Producto> productos = new List<Producto>();
 
-                string query = "SELECT StudentId, Name, Grade FROM Students";
-                if (!string.IsNullOrWhiteSpace(filtro))
+                using (SqlConnection conn = new SqlConnection(connectionString))
                 {
-                    query += " WHERE Name LIKE @filtro";
-                }
+                    await conn.OpenAsync();
 
-                using (SqlCommand cmd = new SqlCommand(query, conn))
-                {
-                    if (!string.IsNullOrWhiteSpace(filtro))
+                    using (SqlCommand cmd = new SqlCommand("USP_ListarProductos", conn))
                     {
-                        cmd.Parameters.AddWithValue("@filtro", "%" + filtro + "%");
-                    }
+                        cmd.CommandType = CommandType.StoredProcedure;
 
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
+                        using (SqlDataReader dr = await cmd.ExecuteReaderAsync())
                         {
-                            students.Add(new Student
+                            while (await dr.ReadAsync())
                             {
-                                StudentId = reader.GetInt32(0),
-                                Name = reader.GetString(1),
-                                Grade = reader.GetDecimal(2)
-                            });
+                                Producto producto = new Producto
+                                {
+                                    IdProducto = dr.GetInt32(dr.GetOrdinal("idproducto")),
+                                    NombreProducto = dr.GetString(dr.GetOrdinal("nombreProducto")),
+                                    IdProveedor = dr.IsDBNull(dr.GetOrdinal("idProveedor")) ? 0 : dr.GetInt32(dr.GetOrdinal("idProveedor")),
+                                    IdCategoria = dr.IsDBNull(dr.GetOrdinal("idCategoria")) ? 0 : dr.GetInt32(dr.GetOrdinal("idCategoria")),
+                                    CantidadPorUnidad = dr.IsDBNull(dr.GetOrdinal("cantidadPorUnidad")) ? string.Empty : dr.GetString(dr.GetOrdinal("cantidadPorUnidad")),
+                                    precioUnidad = dr.IsDBNull(dr.GetOrdinal("precioUnidad")) ? 0 : dr.GetDecimal(dr.GetOrdinal("precioUnidad"))
+                                };
+
+                                productos.Add(producto);
+                            }
                         }
                     }
                 }
+
+                dgProductos.ItemsSource = productos;
             }
-
-            dgStudents.ItemsSource = students;
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar productos: {ex.Message}");
+            }
         }
 
-        // Botón buscar
-        private void BtnBuscar_Click(object sender, RoutedEventArgs e)
+        private async void CargarCategorias()
         {
-            string filtro = txtBuscar.Text.Trim();
-            CargarEstudiantes(filtro);
+            try
+            {
+                List<Categoria> categorias = new List<Categoria>();
+
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    await conn.OpenAsync();
+
+                    using (SqlCommand cmd = new SqlCommand("USP_ListarCategorias", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        using (SqlDataReader dr = await cmd.ExecuteReaderAsync())
+                        {
+                            while (await dr.ReadAsync())
+                            {
+                                Categoria categoria = new Categoria
+                                {
+                                    IdCategoria = dr.GetInt32(dr.GetOrdinal("idCategoria")),
+                                    NombreCategoria = dr.GetString(dr.GetOrdinal("nombreCategoria")),
+                                    Descripcion = dr.IsDBNull(dr.GetOrdinal("descripcion")) ? string.Empty : dr.GetString(dr.GetOrdinal("descripcion"))
+                                };
+
+                                categorias.Add(categoria);
+                            }
+                        }
+                    }
+                }
+
+                dgCategorias.ItemsSource = categorias;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar categorías: {ex.Message}");
+            }
         }
+    }
+
+    // Clases modelo (deben estar definidas en tu proyecto)
+    public class Producto
+    {
+        public int IdProducto { get; set; }
+        public string NombreProducto { get; set; }
+        public int IdProveedor { get; set; }
+        public int IdCategoria { get; set; }
+        public string CantidadPorUnidad { get; set; }
+        public decimal precioUnidad { get; set; }
+    }
+
+    public class Categoria
+    {
+        public int IdCategoria { get; set; }
+        public string NombreCategoria { get; set; }
+        public string Descripcion { get; set; }
     }
 }
