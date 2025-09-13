@@ -1,0 +1,26 @@
+﻿<Window x:Class="WpfLab03.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfLab03"
+        mc:Ignorable="d"
+        Title="Estudiantes - Tecsup2023DB" Height="450" Width="700">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barra de búsqueda -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="txtBuscar" Width="200" Margin="0,0,10,0" />
+            <Button Content="Buscar" Width="100" Click="BtnBuscar_Click"/>
+        </StackPanel>
+
+        <!-- DataGrid para mostrar estudiantes -->
+        <DataGrid x:Name="dgStudents" Grid.Row="1" AutoGenerateColumns="True" 
+                  IsReadOnly="True" />
+    </Grid>
+</Window>

@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab03C", "Lab03C\Lab03C.csproj", "{52795760-83F2-451D-B4D9-15224D0A716A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WpfLab03", "WpfLab03\WpfLab03.csproj", "{6D8FE2CD-C8FE-473B-9CC7-D040ECEA2F49}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{52795760-83F2-451D-B4D9-15224D0A716A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52795760-83F2-451D-B4D9-15224D0A716A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52795760-83F2-451D-B4D9-15224D0A716A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52795760-83F2-451D-B4D9-15224D0A716A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D8FE2CD-C8FE-473B-9CC7-D040ECEA2F49}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D8FE2CD-C8FE-473B-9CC7-D040ECEA2F49}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D8FE2CD-C8FE-473B-9CC7-D040ECEA2F49}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D8FE2CD-C8FE-473B-9CC7-D040ECEA2F49}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {23944B43-0B47-4A93-BF1B-65FBA4BC6A00}
+	EndGlobalSection
+EndGlobal
